@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>U.TECH Incubators</title>
+  <style>
+    :root{--green:#2d6a4f}
+    body { font-family: Arial, Helvetica, sans-serif; margin:0; background: gold; color: #111 }
+    header{background:var(--green);color:#fff;padding:28px 16px;text-align:center}
+    header h1{margin:0;font-size:28px}
+    section{max-width:1100px;margin:28px auto;padding:0 16px}
+    h2{color:var(--green);text-align:center}
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
+    .card{background:#f6f6f6;padding:12px;border-radius:10px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.06);text-align:center}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+    .card h3{margin:6px 0 0;font-size:18px;color:#224}
+    .contact{background:var(--green);color:#fff;padding:20px;text-align:center;border-top-left-radius:12px;border-top-right-radius:12px}
+    a{color:#fff}
+    /* modal */
+    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;padding:16px}
+    .modal-content{background:#fff;padding:18px;border-radius:10px;max-width:640px;width:100%;position:relative}
+    .close{position:absolute;right:12px;top:8px;font-size:20px;color:#c33;cursor:pointer}
+    .modal-content h2{margin-top:0}
+    .small{font-size:13px;color:#555}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>U.TECH Incubators</h1>
+    <p class="small">Simple, reliable incubators and hatching information</p>
+  </header>
+
+  <section>
+    <h2>About Us</h2>
+    <p>At U.TECH Incubators we provide affordable incubators and clear guidance to help farmers and hobbyists achieve better hatch rates. Click a bird card to see incubation details and hear a short narration of that information.</p>
+  </section>
+
+  <section>
+    <h2>Bird Families</h2>
+    <div class="services">
+
+      <div class="card" onclick="showInfo('Chicken', 'Chicken — Incubation ~21 days. Maintain temperature at about 37.5°C (99.5°F). Turn eggs several times per day for the first 18 days, then stop turning for the final "lockdown" period and raise humidity slightly.')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Chicken_anatomy.png" alt="Chicken">
+        <h3>Chicken</h3>
+      </div>
+
+      <div class="card" onclick="showInfo('Quail', 'Quail — Incubation ~17–18 days. Temp around 37.5°C, humidity ~45–55%. Eggs are small; handle and turn gently.')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/28/Common_Quail_%28Coturnix_coturnix%29.jpg" alt="Quail">
+        <h3>Quail</h3>
+      </div>
+
+      <div class="card" onclick="showInfo('Dove', 'Dove — Incubation ~13–15 days (commonly ~14). Keep temperature near 37.2°C (99°F) and moderate humidity; doves prefer a quiet, stable environment.')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Zenaida_macroura1.jpg" alt="Dove">
+        <h3>Dove</h3>
+      </div>
+
+      <div class="card" onclick="showInfo('Duck', 'Duck — Incubation ~28 days (varies with species). Temperature around 37.5°C and higher humidity (55–60%) than chickens; monitor closely during lockdown.')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Mallard2.jpg" alt="Duck">
+        <h3>Duck</h3>
+      </div>
+
+      <div class="card" onclick="showInfo('Turkey', 'Turkey — Incubation ~28 days. Similar temperature to chickens (~37.5°C) but eggs are larger and require steady turning and careful humidity control.')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Meleagris_gallopavo_MSC.jpg" alt="Turkey">
+        <h3>Turkey</h3>
+      </div>
+
+      <div class="card" onclick="showInfo('Goose', 'Goose — Incubation ~28–35 days depending on breed (commonly ~30). Goose eggs are large; they need relatively high humidity and firm support in the incubator.')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Anser_anser_1_%28Piotr_Kuczynski%29.jpg" alt="Goose">
+        <h3>Goose</h3>
+      </div>
+
+      <div class="card" onclick="showInfo('Guinea Fowl', 'Guinea fowl — Incubation ~26–28 days. Eggs have hard shells; keep temperature near 37.5°C and humidity around 50–55%.')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Helmeted_Guineafowl_%28Numida_meleagris%29.jpg" alt="Guinea Fowl">
+        <h3>Guinea Fowl</h3>
+      </div>
+
+      <div class="card" onclick="showInfo('Pigeon', 'Pigeon — Incubation ~17–19 days. Maintain a steady warm environment (~37.2°C) and moderate humidity; pigeon eggs are small and parents often brood closely.')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Feral_Pigeon.jpg" alt="Pigeon">
+        <h3>Pigeon</h3>
+      </div>
+
+      <div class="card" onclick="showInfo('Parrot', 'Parrots — Incubation varies by species. Small parrots like budgerigars hatch ~18 days; medium/large species can take 20–30+ days. Check species-specific guides for best results.')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Ara_ararauna_Luc_Viatour.jpg" alt="Parrot">
+        <h3>Parrot</h3>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2>Contact Us</h2>
+    <p>📞 Phone: <a href="tel:+233506911295">+233506911295</a></p>
+    <p>📧 Email: <a href="mailto:umarasumah572@gmail.com">umarasumah572@gmail.com</a></p>
+    <p>💬 WhatsApp: <a href="https://wa.me/233506911295" target="_blank">Chat on WhatsApp</a></p>
+  </section>
+
+  <!-- Modal -->
+  <div id="birdModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="birdTitle"></h2>
+      <p id="birdInfo"></p>
+    </div>
+  </div>
+
+  <script>
+    function showInfo(name, info) {
+      document.getElementById('birdTitle').innerText = name;
+      document.getElementById('birdInfo').innerText = info;
+      document.getElementById('birdModal').style.display = 'flex';
+
+      // Speak the info
+      try {
+        const u = new SpeechSynthesisUtterance(name + '. ' + info);
+        u.lang = 'en-US';
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        console.warn('Speech not supported', e);
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('birdModal').style.display = 'none';
+      window.speechSynthesis.cancel();
+    }
+  </script>
+
+</body>
+</html>
